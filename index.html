@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buttons &amp; Blows</title>
+<meta name="claude:search" content="Buttons & Blows: мобильная игра-симулятор стримера, этап 1. Можно начать и завершить эфир, водить инструментом по коже мультяшного персонажа и смотреть журнал эфиров.">
+<meta name="theme-color" content="#17121f">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<main class="app">
+  <header class="hud">
+    <div class="hud__title">Buttons &amp; Blows</div>
+    <div class="hud__live" id="liveBadge" data-on="false">
+      <span class="dot"></span><span id="liveText">Не в эфире</span>
+      <span id="liveTime" class="hud__time">00:00</span>
+    </div>
+  </header>
+
+  <section class="stage">
+    <canvas id="scene" aria-label="Лицо персонажа крупным планом. Проведите пальцем, чтобы двигать петлю."></canvas>
+    <p class="stage__hint" id="hint">Ведите пальцем по экрану — петля двигается за ним</p>
+  </section>
+
+  <nav class="controls">
+    <button type="button" class="btn btn--ghost" id="journalBtn">Журнал</button>
+    <button type="button" class="btn btn--live" id="streamBtn">Начать эфир</button>
+  </nav>
+
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet__head">
+        <h2 id="sheetTitle">Журнал эфиров</h2>
+        <button type="button" class="btn btn--ghost" id="closeBtn">Закрыть</button>
+      </div>
+      <p class="totals" id="totals"></p>
+      <ul class="history" id="history"></ul>
+      <button type="button" class="btn btn--danger" id="resetBtn">Сбросить прогресс</button>
+      <p class="warn" id="saveWarn" hidden>Браузер не даёт сохранять данные: прогресс пропадёт после закрытия.</p>
+    </div>
+  </div>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

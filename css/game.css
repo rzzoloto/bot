@@ -1,0 +1,23 @@
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:520px;margin:0 auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px}
+.hud__title{font-weight:800}
+.hud__live{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:var(--panel);font-size:14px;color:var(--muted);white-space:nowrap}
+.hud__live[data-on="true"]{color:var(--text);box-shadow:inset 0 0 0 2px var(--accent)}
+.hud__time{font-variant-numeric:tabular-nums}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.hud__live[data-on="true"] .dot{background:var(--accent);animation:pulse 1s infinite alternate}
+@keyframes pulse{to{opacity:.3}}
+.stage{flex:1;position:relative;min-height:0;margin:0 10px;border-radius:24px;overflow:hidden}
+#scene{display:block;width:100%;height:100%;touch-action:none}
+.stage__hint{position:absolute;left:12px;right:12px;bottom:12px;text-align:center;font-size:13px;padding:8px;border-radius:12px;background:rgba(23,18,31,.75);pointer-events:none;transition:opacity .4s}
+.controls{display:flex;gap:10px;padding:12px 14px 16px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.sheet__panel{width:100%;max-width:520px;max-height:80%;display:flex;flex-direction:column;gap:12px;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:var(--panel);border-radius:24px 24px 0 0;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet__head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sheet h2{font-size:20px}
+.totals,.warn{color:var(--muted);font-size:14px}
+.warn{color:var(--accent)}
+.history{list-style:none;overflow:auto;min-height:60px}
+.history li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
